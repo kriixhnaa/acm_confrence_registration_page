@@ -214,9 +214,7 @@ button::-moz-focus-inner {
   width: 100%;
   z-index: 500;
   padding: 18px 0;
-  background: rgba(247, 249, 248, 0.86);
-  backdrop-filter: saturate(120%) blur(14px);
-  -webkit-backdrop-filter: saturate(120%) blur(14px);
+  background: #f7f9f8;
   border-bottom: 1px solid transparent;
   transition: padding var(--transition), border-color var(--transition), box-shadow var(--transition);
 }
@@ -542,12 +540,10 @@ button::-moz-focus-inner {
 }
 
 .hero-info-card {
-  background: rgba(255, 255, 255, 0.7);
+  background: #ffffff;
   border: 1px solid #d8e6e2;
   border-radius: var(--radius);
   padding: 6px 24px;
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
 }
 
 .info-row {
