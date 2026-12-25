@@ -64,7 +64,7 @@
           <span class="hero-title-main">Innovations in Computational Intelligence for a <span class="text-highlight">Sustainable Future</span></span>
         </h1>
         <p class="hero-lead">
-          A global forum bringing together researchers, academicians, industry professionals, and policymakers to share ideas that drive a greener, smarter, and more sustainable world.
+          A global forum for researchers, academicians, and innovators building a greener, smarter, and more sustainable world.
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary js-register-link" href="https://docs.google.com/forms/d/e/1FAIpQLSem8afN43xXpB-cucWLI2LUwTTNcqrgooV1TkLvqu7WuLTncw/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer">
@@ -129,7 +129,7 @@
           </div>
           <div class="countdown-note" id="countdown-note">19 February 2027 &bull; Bhopal, India</div>
         </div>
-        <div class="hero-info-card">
+        <div class="hero-info-card desktop-only-card">
           <div class="info-row">
             <span class="info-label">Organized by</span>
             <span class="info-value">Dept. of CSE, TIT&amp;S Bhopal<br><span style="font-weight:500;color:#5a6d76;">in association with ACM Student Chapter</span></span>
@@ -168,7 +168,7 @@
           <p>
             The rapid advancement of computational intelligence is transforming how society addresses global sustainability challenges. From artificial intelligence and machine learning to fuzzy logic, evolutionary computing, and swarm intelligence, these technologies offer powerful ways to improve resource efficiency, reduce environmental impact, and accelerate sustainable development.
           </p>
-          <p>
+          <p class="mobile-hide">
             The conference focuses on intelligent solutions for clean energy, smart grids, renewable energy forecasting, energy management, climate modeling, sustainable mobility, and more &mdash; bringing real-world innovation to the global sustainability agenda.
           </p>
         </div>
@@ -208,7 +208,7 @@
         <h2 class="section-title">Areas of <span class="text-highlight">focus</span></h2>
         <p class="section-lead">We invite high-quality research contributions across these themes and beyond.</p>
       </div>
-      <div class="tracks-grid">
+      <div class="tracks-grid" id="tracks-grid">
         <div class="track-card">
           <div class="track-icon">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M7 7l2 2m6 6 2 2m0-10-2 2m-6 6-2 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.6"/></svg>
@@ -237,28 +237,28 @@
           <h3 class="track-title">Energy Forecasting &amp; Optimization</h3>
           <p class="track-desc">Data-driven models for efficient generation, storage, and consumption.</p>
         </div>
-        <div class="track-card">
+        <div class="track-card track-extra">
           <div class="track-icon">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21c4.5-2 7-5.5 7-9.5C19 6.8 15.9 3 12 3S5 6.8 5 11.5c0 4 2.5 7.5 7 9.5Z" stroke="currentColor" stroke-width="1.6"/><path d="M9 12c1.5 0 2-2 3-2s1.5 2 3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
           </div>
           <h3 class="track-title">Climate &amp; Environment</h3>
           <p class="track-desc">Climate change modeling, prediction, and AI/IoT-based monitoring.</p>
         </div>
-        <div class="track-card">
+        <div class="track-card track-extra">
           <div class="track-icon">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h16M7 8h10M7 16h10M6 4h12v16H6z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
           </div>
           <h3 class="track-title">Green Computing &amp; Sustainable ICT</h3>
           <p class="track-desc">Energy-efficient computing and responsible digital infrastructure.</p>
         </div>
-        <div class="track-card">
+        <div class="track-card track-extra">
           <div class="track-icon">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 17h10l3-5-3-5H5l3 5-3 5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
           </div>
           <h3 class="track-title">Smart Mobility &amp; Cities</h3>
           <p class="track-desc">Intelligent transportation, smart cities, and sustainable infrastructure.</p>
         </div>
-        <div class="track-card">
+        <div class="track-card track-extra">
           <div class="track-icon">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18M7 7c2.5 0 3.5 2 5 2s2.5-2 5-2M7 12c2.5 0 3.5 2 5 2s2.5-2 5-2M8 21h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
           </div>
@@ -266,6 +266,7 @@
           <p class="track-desc">Precision farming, water resource management, and waste reduction.</p>
         </div>
       </div>
+      <button class="show-more-btn" id="tracks-toggle" type="button" aria-expanded="false" aria-controls="tracks-grid">Show all tracks</button>
       <p class="tracks-note">Also welcoming work on <strong>Big Data Analytics for Sustainability</strong> and other related areas.</p>
     </div>
   </section>
@@ -446,7 +447,8 @@
         </div>
       </div>
 
-      <div class="org-wide-grid">
+      <button class="show-more-btn" id="org-toggle" type="button" aria-expanded="false" aria-controls="org-more">Show full committee</button>
+      <div class="org-wide-grid org-more" id="org-more">
         <div class="org-panel">
           <h3 class="org-panel-title">ACM Student Chapter</h3>
           <ul class="org-list">
@@ -480,8 +482,11 @@
       <div class="venue-copy">
         <p class="eyebrow"><span class="eyebrow-line"></span>Venue &amp; Contact</p>
         <h2 class="section-title">Hosted at <span class="text-highlight">TIT&amp;S, Bhopal</span></h2>
-        <p class="section-lead">
+        <p class="section-lead mobile-hide">
           Technocrats Institute of Technology &amp; Science (TIT&amp;S), Bhopal is a premier institution known for its commitment to quality technical education, innovation, and real-world problem solving. The institute is NBA accredited and has a strong record of student excellence, including winning positions at the Smart India Hackathon.
+        </p>
+        <p class="section-lead mobile-show">
+          NBA-accredited institute known for quality technical education, innovation, and strong student outcomes.
         </p>
         <div class="contact-cards">
           <div class="contact-card">
@@ -517,7 +522,8 @@
         <div class="venue-card">
           <p class="card-label">About Bhopal</p>
           <h3 class="venue-card-title">The City of Lakes</h3>
-          <p class="venue-card-text">Bhopal, one of India’s greenest cities, is known for its beautiful lakes, rich heritage, and vibrant culture. From the serene Upper Lake to historic landmarks like Taj-ul-Masjid and Gauhar Mahal, the city offers a welcoming backdrop for learning and collaboration.</p>
+          <p class="venue-card-text mobile-hide">Bhopal, one of India’s greenest cities, is known for its beautiful lakes, rich heritage, and vibrant culture. From the serene Upper Lake to historic landmarks like Taj-ul-Masjid and Gauhar Mahal, the city offers a welcoming backdrop for learning and collaboration.</p>
+          <p class="venue-card-text mobile-show">A green, scenic city of lakes and heritage &mdash; a welcoming backdrop for learning and collaboration.</p>
           <div class="venue-pills">
             <span class="venue-pill">Upper &amp; Lower Lakes</span>
             <span class="venue-pill">Rich Heritage</span>
