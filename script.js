@@ -4,6 +4,7 @@
  * - Sticky header state
  * - Countdown timer
  * - Google Form registration link (single source of truth)
+ * - Scroll reveal + mobile CTA behavior + subtle 3D parallax
  */
 (() => {
   'use strict';
@@ -134,5 +135,62 @@
   const keepGoing = updateCountdown();
   if (keepGoing) {
     setInterval(updateCountdown, 1000);
+  }
+
+  // =========================================================
+  // 5) MOBILE POLISH + REVEAL
+  // =========================================================
+  document.documentElement.classList.add('js');
+
+  const revealTargets = [
+    ...document.querySelectorAll('.about-card, .track-card, .timeline-item, .reg-card, .submission-card, .org-card, .org-panel, .contact-card, .venue-card')
+  ];
+  revealTargets.forEach((el) => el.classList.add('reveal'));
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+    revealTargets.forEach((el) => io.observe(el));
+  } else {
+    revealTargets.forEach((el) => el.classList.add('is-visible'));
+  }
+
+  // Hide mobile CTA when registration section is visible
+  const mobileCta = document.getElementById('mobile-cta');
+  const regSection = document.getElementById('registration');
+  if (mobileCta && regSection && 'IntersectionObserver' in window) {
+    const ctaIO = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        mobileCta.classList.toggle('is-hidden', entry.isIntersecting);
+      });
+    }, { threshold: 0.15 });
+    ctaIO.observe(regSection);
+  }
+
+  // Gentle pointer parallax for hero 3D shapes (desktop only)
+  const hero = document.querySelector('.hero');
+  const shapes = document.querySelectorAll('.float-shape');
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (hero && shapes.length && canHover && !reduceMotion) {
+    hero.addEventListener('mousemove', (e) => {
+      const r = hero.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      shapes.forEach((el, i) => {
+        const depth = (i + 1) * 4;
+        el.style.marginLeft = `${-x * depth}px`;
+        el.style.marginTop = `${-y * depth}px`;
+      });
+    });
+    hero.addEventListener('mouseleave', () => {
+      shapes.forEach((el) => { el.style.marginLeft = ''; el.style.marginTop = ''; });
+    });
   }
 })();
