@@ -2058,40 +2058,10 @@ select.form-input option {
   transform: translateY(0);
 }
 
-/* Mobile sticky CTA */
-.mobile-cta {
-  display: none;
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 600;
-  padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
-  background: rgba(247, 249, 248, 0.96);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-top: 1px solid rgba(19,43,54,0.10);
-  box-shadow: 0 -8px 24px rgba(19,43,54,0.08);
-  gap: 10px;
-}
-
-.mobile-cta-btn {
-  flex: 1;
-  justify-content: center;
-  min-height: 48px;
-  padding: 12px 16px;
-}
-
 /* ===========================================
    MOBILE OPTIMIZATION
    =========================================== */
 @media (max-width: 820px) {
-  .mobile-cta {
-    display: flex;
-  }
-  body {
-    padding-bottom: 84px;
-  }
   .scroll-hint {
     display: none;
   }
@@ -2251,14 +2221,7 @@ select.form-input option {
   transform: translateY(0) scale(1);
 }
 
-.mobile-cta.is-hidden {
-  transform: translateY(110%);
-  opacity: 0;
-  pointer-events: none;
-}
-.mobile-cta {
-  transition: transform 260ms ease, opacity 260ms ease;
-}
+/* (mobile sticky CTA removed) */
 
 @media (prefers-reduced-motion: reduce) {
   .js .reveal {
@@ -2312,7 +2275,15 @@ select.form-input option {
     width: 100%;
   }
 
-  /* Keep tracks and committee visible on mobile */
+  /* Collapse extra tracks on mobile */
+  .tracks-grid:not(.show-all) .track-extra {
+    display: none;
+  }
+
+  /* Collapse committee details on mobile */
+  .org-more:not(.show-all) {
+    display: none;
+  }
 
   /* Make track cards more compact */
   .track-card {

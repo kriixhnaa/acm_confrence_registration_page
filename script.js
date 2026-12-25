@@ -4,7 +4,8 @@
  * - Sticky header state
  * - Countdown timer
  * - Google Form registration link (single source of truth)
- * - Scroll reveal + mobile CTA behavior + subtle 3D parallax
+ * - Scroll reveal + subtle 3D parallax
+ * - Mobile "show more" toggles
  */
 (() => {
   'use strict';
@@ -161,18 +162,6 @@
     revealTargets.forEach((el) => el.classList.add('is-visible'));
   }
 
-  // Hide mobile CTA when registration section is visible
-  const mobileCta = document.getElementById('mobile-cta');
-  const regSection = document.getElementById('registration');
-  if (mobileCta && regSection && 'IntersectionObserver' in window) {
-    const ctaIO = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        mobileCta.classList.toggle('is-hidden', entry.isIntersecting);
-      });
-    }, { threshold: 0.15 });
-    ctaIO.observe(regSection);
-  }
-
   // Gentle pointer parallax for hero 3D shapes (desktop only)
   const hero = document.querySelector('.hero');
   const shapes = document.querySelectorAll('.float-shape');
@@ -194,4 +183,20 @@
     });
   }
 
+  // =========================================================
+  // 6) MOBILE "SHOW MORE" TOGGLES
+  // =========================================================
+  function setupToggle(btnId, targetId, collapsedLabel, expandedLabel) {
+    const btn = document.getElementById(btnId);
+    const target = document.getElementById(targetId);
+    if (!btn || !target) return;
+    btn.addEventListener('click', () => {
+      const expanded = target.classList.toggle('show-all');
+      btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+      btn.textContent = expanded ? expandedLabel : collapsedLabel;
+    });
+  }
+
+  setupToggle('tracks-toggle', 'tracks-grid', 'Show all tracks', 'Show fewer tracks');
+  setupToggle('org-toggle', 'org-more', 'Show full committee', 'Hide full committee');
 })();
