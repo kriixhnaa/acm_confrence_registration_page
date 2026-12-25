@@ -184,7 +184,52 @@
   }
 
   // =========================================================
-  // 6) MOBILE "SHOW MORE" TOGGLES
+  // 6) 3D TILT + SCROLL PARALLAX
+  // =========================================================
+  const tiltCards = document.querySelectorAll('.track-card, .org-card, .reg-card, .about-card-main, .about-card-stats, .venue-card, .org-panel, .countdown-card');
+  if (canHover && !reduceMotion) {
+    tiltCards.forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width;
+        const py = (e.clientY - r.top) / r.height;
+        const rotY = (px - 0.5) * 10;
+        const rotX = (0.5 - py) * 10;
+        card.style.transform = `perspective(900px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-4px)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+  }
+
+  // Scroll parallax for hero 3D shapes
+  const heroShapes = document.querySelectorAll('.float-shape');
+  const heroBgOrbs = document.querySelectorAll('.hero-orb');
+  let ticking = false;
+  function onParallaxScroll() {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(() => {
+      const y = window.scrollY || 0;
+      heroShapes.forEach((el, i) => {
+        const speed = 0.02 + (i * 0.008);
+        el.style.translate = `0 ${Math.min(y * speed, 60)}px`;
+      });
+      heroBgOrbs.forEach((el, i) => {
+        const speed = 0.015 + (i * 0.01);
+        el.style.translate = `0 ${Math.min(y * speed, 50)}px`;
+      });
+      ticking = false;
+    });
+  }
+  if (!reduceMotion) {
+    window.addEventListener('scroll', onParallaxScroll, { passive: true });
+    onParallaxScroll();
+  }
+
+  // =========================================================
+  // 7) MOBILE "SHOW MORE" TOGGLES
   // =========================================================
   function setupToggle(btnId, targetId, collapsedLabel, expandedLabel) {
     const btn = document.getElementById(btnId);

@@ -2350,3 +2350,190 @@ select.form-input option {
     font-size: 16px;
   }
 }
+
+/* ===========================================
+   MORE 3D TRANSITIONS & EFFECTS
+   =========================================== */
+.section {
+  perspective: 1200px;
+}
+
+.hero-inner {
+  perspective: 1400px;
+}
+
+.hero-copy {
+  transform-origin: left center;
+  animation: heroIn 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.hero-panel {
+  transform-origin: center right;
+  animation: heroPanelIn 1000ms 120ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes heroIn {
+  from { opacity: 0; transform: translateY(24px) rotateX(8deg); }
+  to { opacity: 1; transform: translateY(0) rotateX(0); }
+}
+
+@keyframes heroPanelIn {
+  from { opacity: 0; transform: translateY(28px) translateZ(-40px) rotateY(-8deg); }
+  to { opacity: 1; transform: translateY(0) translateZ(0) rotateY(0); }
+}
+
+.countdown-card {
+  transition: transform 300ms ease, box-shadow 300ms ease;
+  transform: translateZ(0);
+}
+
+.countdown-card:hover {
+  transform: translateY(-6px) rotateX(3deg) rotateY(-3deg);
+  box-shadow:
+    0 1px 2px rgba(19,43,54,0.04),
+    0 28px 60px rgba(19,43,54,0.14),
+    inset 0 1px 0 rgba(255,255,255,0.9);
+}
+
+.track-card,
+.org-card,
+.reg-card,
+.about-card,
+.venue-card,
+.org-panel,
+.submission-card,
+.timeline-card {
+  transition: transform 280ms ease, box-shadow 280ms ease, border-color 280ms ease;
+  transform-style: preserve-3d;
+  will-change: transform;
+  position: relative;
+  overflow: hidden;
+}
+
+.track-card::after,
+.org-card::after,
+.reg-card::after,
+.venue-card::after,
+.org-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(255,255,255,0.0) 20%, rgba(255,255,255,0.28) 45%, rgba(255,255,255,0.0) 70%);
+  transform: translateX(-130%);
+  transition: transform 700ms ease;
+  pointer-events: none;
+}
+
+.track-card:hover::after,
+.org-card:hover::after,
+.reg-card:hover::after,
+.venue-card:hover::after,
+.org-panel:hover::after {
+  transform: translateX(130%);
+}
+
+.track-card:hover,
+.org-card:hover {
+  transform: translateY(-8px) rotateX(4deg) rotateY(-2deg) scale(1.01);
+  box-shadow: 0 22px 44px rgba(19,43,54,0.12);
+}
+
+.reg-card:hover,
+.venue-card:hover,
+.org-panel:hover,
+.about-card:hover {
+  transform: translateY(-4px) rotateX(1.5deg);
+  box-shadow: 0 20px 40px rgba(19,43,54,0.10);
+}
+
+.timeline-card {
+  background: transparent;
+}
+.timeline-card:hover {
+  transform: translateX(6px);
+}
+
+.btn {
+  transform-style: preserve-3d;
+}
+.btn:hover {
+  transform: translateY(-2px) translateZ(0);
+}
+.btn:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+.meta-icon,
+.track-icon,
+.contact-card-icon,
+.submission-icon {
+  transition: transform 280ms ease, box-shadow 280ms ease;
+}
+.meta-item:hover .meta-icon,
+.track-card:hover .track-icon,
+.contact-card:hover .contact-card-icon,
+.submission-card:hover .submission-icon {
+  transform: translateZ(18px) rotateY(-10deg) rotateX(8deg);
+  box-shadow: 0 10px 20px rgba(31,122,106,0.16);
+}
+
+/* Enhanced reveal with 3D */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(26px) rotateX(10deg) scale(0.985);
+  transform-origin: top center;
+  transition: opacity 650ms ease, transform 650ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0) rotateX(0) scale(1);
+}
+
+.tracks-grid .track-card:nth-child(2) { transition-delay: 40ms; }
+.tracks-grid .track-card:nth-child(3) { transition-delay: 80ms; }
+.tracks-grid .track-card:nth-child(4) { transition-delay: 120ms; }
+.tracks-grid .track-card:nth-child(5) { transition-delay: 160ms; }
+.tracks-grid .track-card:nth-child(6) { transition-delay: 200ms; }
+.tracks-grid .track-card:nth-child(7) { transition-delay: 240ms; }
+.tracks-grid .track-card:nth-child(8) { transition-delay: 280ms; }
+
+.float-ring {
+  animation: floatY 8s ease-in-out infinite, ringSpin 22s linear infinite;
+}
+@keyframes ringSpin {
+  0% { transform: rotateX(62deg) rotateY(-12deg) rotateZ(0deg); }
+  100% { transform: rotateX(62deg) rotateY(-12deg) rotateZ(360deg); }
+}
+.float-ring-sm {
+  animation: floatY 7s ease-in-out infinite reverse, ringSpinSm 18s linear infinite reverse;
+}
+@keyframes ringSpinSm {
+  0% { transform: rotateX(68deg) rotateY(18deg) rotateZ(0deg); }
+  100% { transform: rotateX(68deg) rotateY(18deg) rotateZ(360deg); }
+}
+
+.hero-orb-a { animation: orbDrift 10s ease-in-out infinite; }
+.hero-orb-b { animation: orbDrift 12s ease-in-out infinite reverse; }
+@keyframes orbDrift {
+  0%,100% { transform: translate3d(0,0,0) scale(1); }
+  50% { transform: translate3d(-12px, 10px, 0) scale(1.03); }
+}
+
+@media (max-width: 640px) {
+  .track-card:hover,
+  .org-card:hover,
+  .reg-card:hover,
+  .venue-card:hover,
+  .org-panel:hover,
+  .about-card:hover,
+  .countdown-card:hover {
+    transform: none;
+  }
+  .hero-copy, .hero-panel { animation-duration: 700ms; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-copy, .hero-panel, .hero-orb-a, .hero-orb-b, .float-ring, .float-ring-sm {
+    animation: none !important;
+  }
+}
