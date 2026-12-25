@@ -2312,15 +2312,7 @@ select.form-input option {
     width: 100%;
   }
 
-  /* Collapse extra tracks on mobile */
-  .tracks-grid:not(.show-all) .track-extra {
-    display: none;
-  }
-
-  /* Collapse committee details on mobile */
-  .org-more:not(.show-all) {
-    display: none;
-  }
+  /* Keep tracks and committee visible on mobile */
 
   /* Make track cards more compact */
   .track-card {

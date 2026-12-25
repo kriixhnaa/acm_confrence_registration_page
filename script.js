@@ -194,20 +194,4 @@
     });
   }
 
-  // =========================================================
-  // 6) MOBILE "SHOW MORE" TOGGLES
-  // =========================================================
-  function setupToggle(btnId, targetId, collapsedLabel, expandedLabel) {
-    const btn = document.getElementById(btnId);
-    const target = document.getElementById(targetId);
-    if (!btn || !target) return;
-    btn.addEventListener('click', () => {
-      const expanded = target.classList.toggle('show-all');
-      btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
-      btn.textContent = expanded ? expandedLabel : collapsedLabel;
-    });
-  }
-
-  setupToggle('tracks-toggle', 'tracks-grid', 'Show all tracks', 'Show fewer tracks');
-  setupToggle('org-toggle', 'org-more', 'Show full committee', 'Hide full committee');
 })();
